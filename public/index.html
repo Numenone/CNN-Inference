@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runeterra Region Oracle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Spectral:wght@300;400;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-deep: #010a13;
+      --bg-mid: #0a1428;
+      --bg-card: #091428cc;
+      --gold-1: #c89b3c;
+      --gold-2: #f0e6d2;
+      --gold-3: #785a28;
+      --blue-1: #0bc6e3;
+      --blue-2: #0397ab;
+      --text-1: #f0e6d2;
+      --text-2: #a09b8c;
+      --text-3: #5b5a56;
+      --error: #ff4655;
+      --success: #5ce1a1;
+    }
+
+    body {
+      font-family: "Spectral", Georgia, serif;
+      background: radial-gradient(
+          ellipse at top,
+          #0a1428 0%,
+          var(--bg-deep) 60%
+        ),
+        var(--bg-deep);
+      color: var(--text-1);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(
+          30deg,
+          transparent 49.5%,
+          rgba(200, 155, 60, 0.04) 49.5%,
+          rgba(200, 155, 60, 0.04) 50.5%,
+          transparent 50.5%
+        ),
+        linear-gradient(
+          90deg,
+          transparent 49.5%,
+          rgba(200, 155, 60, 0.04) 49.5%,
+          rgba(200, 155, 60, 0.04) 50.5%,
+          transparent 50.5%
+        ),
+        linear-gradient(
+          150deg,
+          transparent 49.5%,
+          rgba(200, 155, 60, 0.04) 49.5%,
+          rgba(200, 155, 60, 0.04) 50.5%,
+          transparent 50.5%
+        );
+      background-size: 60px 104px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      background: radial-gradient(
+          circle at 20% 30%,
+          rgba(200, 155, 60, 0.08),
+          transparent 40%
+        ),
+        radial-gradient(
+          circle at 80% 70%,
+          rgba(11, 198, 227, 0.06),
+          transparent 40%
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .hero .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.25rem auto 0;
+      max-width: 480px;
+    }
+
+    .hero .divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold-3),
+        transparent
+      );
+    }
+
+    .hero .divider .ornament {
+      flex: 0;
+      color: var(--gold-1);
+      font-family: "Cinzel", serif;
+      letter-spacing: 0.5em;
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .hero h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      background: linear-gradient(
+        135deg,
+        var(--gold-2) 0%,
+        var(--gold-1) 50%,
+        var(--gold-2) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 50px rgba(200, 155, 60, 0.25);
+      line-height: 1.2;
+    }
+
+    .hero .subtitle {
+      color: var(--text-2);
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      margin-top: 0.75rem;
+      font-style: italic;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-3);
+      border-radius: 4px;
+      padding: 2rem;
+      position: relative;
+      backdrop-filter: blur(6px);
+    }
+
+    .panel::before,
+    .panel::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--gold-1);
+    }
+
+    .panel::before {
+      top: -2px;
+      left: -2px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .panel::after {
+      bottom: -2px;
+      right: -2px;
+      border-left: none;
+      border-top: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .dropzone {
+      min-height: 280px;
+      border: 2px dashed var(--gold-3);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--gold-1);
+      background: rgba(200, 155, 60, 0.04);
+      transform: scale(1.002);
+    }
+
+    .dropzone .hex {
+      width: 64px;
+      height: 64px;
+      position: relative;
+      filter: drop-shadow(0 0 12px rgba(200, 155, 60, 0.5));
+    }
+
+    .dropzone h2 {
+      font-family: "Cinzel", serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      color: var(--gold-2);
+    }
+
+    .dropzone p {
+      color: var(--text-2);
+      font-size: 0.95rem;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--gold-3);
+      background: #000;
+      aspect-ratio: 1;
+    }
+
+    .preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--gold-1);
+      pointer-events: none;
+    }
+
+    .preview .corner.tl {
+      top: 0;
+      left: 0;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .preview .corner.tr {
+      top: 0;
+      right: 0;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .preview .corner.bl {
+      bottom: 0;
+      left: 0;
+      border-right: none;
+      border-top: none;
+    }
+
+    .preview .corner.br {
+      bottom: 0;
+      right: 0;
+      border-left: none;
+      border-top: none;
+    }
+
+    .stage h2 {
+      font-family: "Cinzel", serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.1em;
+      color: var(--gold-2);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .regions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .region {
+      position: relative;
+      padding: 0.85rem 0.5rem;
+      border: 1px solid var(--gold-3);
+      background: rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .region::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--region-color, var(--gold-3));
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: -1;
+    }
+
+    .region:hover {
+      border-color: var(--gold-1);
+      transform: translateY(-2px);
+    }
+
+    .region:hover::before {
+      opacity: 0.18;
+    }
+
+    .region.selected {
+      border-color: var(--gold-1);
+      box-shadow: 0 0 0 1px var(--gold-1), 0 0 24px rgba(200, 155, 60, 0.3);
+    }
+
+    .region.selected::before {
+      opacity: 0.3;
+    }
+
+    .region .swatch {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 0.5rem;
+      clip-path: polygon(
+        50% 0,
+        100% 25%,
+        100% 75%,
+        50% 100%,
+        0 75%,
+        0 25%
+      );
+      background: var(--region-color, var(--gold-3));
+      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.3),
+        0 0 12px var(--region-glow, transparent);
+    }
+
+    .region .name {
+      font-family: "Cinzel", serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--text-1);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: "Cinzel", serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      padding: 0.9rem 1.75rem;
+      border: 1px solid var(--gold-1);
+      background: linear-gradient(
+        180deg,
+        rgba(200, 155, 60, 0.15) 0%,
+        rgba(120, 90, 40, 0.08) 100%
+      );
+      color: var(--gold-2);
+      cursor: pointer;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: linear-gradient(
+        180deg,
+        rgba(200, 155, 60, 0.3) 0%,
+        rgba(120, 90, 40, 0.15) 100%
+      );
+      box-shadow: 0 0 24px rgba(200, 155, 60, 0.35);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn.ghost {
+      border-color: var(--gold-3);
+      background: transparent;
+      color: var(--text-2);
+    }
+
+    .btn.ghost:hover:not(:disabled) {
+      border-color: var(--gold-1);
+      color: var(--gold-2);
+      box-shadow: none;
+    }
+
+    .result {
+      margin-top: 2rem;
+      animation: fadeUp 0.5s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .verdict {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-bottom: 1px solid var(--gold-3);
+      margin-bottom: 2rem;
+    }
+
+    .verdict .badge {
+      display: inline-block;
+      font-family: "Cinzel", serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      padding: 0.4rem 1.25rem;
+      border: 1px solid;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .verdict.match .badge {
+      color: var(--success);
+      border-color: var(--success);
+      box-shadow: 0 0 20px rgba(92, 225, 161, 0.3);
+    }
+
+    .verdict.miss .badge {
+      color: var(--error);
+      border-color: var(--error);
+      box-shadow: 0 0 20px rgba(255, 70, 85, 0.3);
+    }
+
+    .verdict h3 {
+      font-family: "Cinzel", serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .verdict.match h3 {
+      color: var(--success);
+    }
+
+    .verdict.miss h3 {
+      color: var(--error);
+    }
+
+    .verdict p {
+      color: var(--text-2);
+      font-style: italic;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 720px) {
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+      .comparison .vs {
+        display: none;
+      }
+    }
+
+    .comparison .side {
+      text-align: center;
+    }
+
+    .comparison .side .label {
+      font-family: "Cinzel", serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--text-2);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .comparison .side .pick {
+      font-family: "Cinzel", serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      color: var(--gold-2);
+      padding: 1rem;
+      border: 1px solid var(--gold-3);
+      background: rgba(0, 0, 0, 0.3);
+      text-transform: uppercase;
+    }
+
+    .comparison .vs {
+      font-family: "Cinzel", serif;
+      font-size: 1rem;
+      letter-spacing: 0.3em;
+      color: var(--gold-1);
+      font-weight: 800;
+    }
+
+    .top-predictions h4 {
+      font-family: "Cinzel", serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: var(--text-2);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .prediction-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 60px;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(120, 90, 40, 0.2);
+    }
+
+    .prediction-row:last-child {
+      border-bottom: none;
+    }
+
+    .prediction-row .region-name {
+      font-family: "Cinzel", serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      color: var(--text-1);
+    }
+
+    .prediction-row .bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--gold-3);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .prediction-row .bar .fill {
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        var(--region-color),
+        var(--region-glow, var(--gold-1))
+      );
+      width: 0;
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 12px var(--region-glow, transparent);
+    }
+
+    .prediction-row .pct {
+      text-align: right;
+      font-family: "Cinzel", serif;
+      font-weight: 600;
+      color: var(--gold-2);
+    }
+
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    .loading .runes {
+      width: 80px;
+      height: 80px;
+      position: relative;
+    }
+
+    .loading .runes::before,
+    .loading .runes::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2px solid transparent;
+      border-top-color: var(--gold-1);
+      border-radius: 50%;
+      animation: spin 1.4s linear infinite;
+    }
+
+    .loading .runes::after {
+      inset: 12px;
+      border-top-color: var(--blue-1);
+      animation-duration: 2.2s;
+      animation-direction: reverse;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading p {
+      font-family: "Cinzel", serif;
+      letter-spacing: 0.15em;
+      color: var(--gold-2);
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .error-box {
+      border: 1px solid var(--error);
+      padding: 1rem 1.5rem;
+      color: var(--error);
+      background: rgba(255, 70, 85, 0.08);
+      margin-top: 1.5rem;
+      font-family: "Spectral", serif;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      color: var(--text-3);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      border-top: 1px solid rgba(120, 90, 40, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>RUNETERRA REGION ORACLE</h1>
+      <div class="divider">
+        <span></span>
+        <div class="ornament">CNN INFERENCE</div>
+        <span></span>
+      </div>
+      <p class="subtitle">
+        Envie a splash art de um campeão e teste sua intuição contra a IA.
+      </p>
+    </header>
+
+    <section id="upload-section">
+      <div class="panel">
+        <div class="dropzone" id="dropzone">
+          <svg
+            class="hex"
+            viewBox="0 0 100 100"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <polygon
+              points="50,5 95,27 95,73 50,95 5,73 5,27"
+              fill="none"
+              stroke="#c89b3c"
+              stroke-width="2"
+            />
+            <polygon
+              points="50,22 78,37 78,63 50,78 22,63 22,37"
+              fill="none"
+              stroke="#c89b3c"
+              stroke-width="1"
+              opacity="0.5"
+            />
+            <circle cx="50" cy="50" r="6" fill="#c89b3c" />
+          </svg>
+          <h2>Selecione a Splash Art</h2>
+          <p>Arraste a imagem aqui ou clique para escolher</p>
+          <input
+            type="file"
+            id="file-input"
+            accept="image/jpeg,image/png,image/webp,image/bmp"
+            hidden
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="guess-section" class="hidden">
+      <div class="panel">
+        <div class="stage">
+          <div>
+            <div class="preview">
+              <img id="preview-img" alt="" />
+              <span class="corner tl"></span>
+              <span class="corner tr"></span>
+              <span class="corner bl"></span>
+              <span class="corner br"></span>
+            </div>
+            <div class="actions">
+              <button class="btn ghost" id="btn-change">Trocar Imagem</button>
+            </div>
+          </div>
+          <div>
+            <h2>De qual região é esse campeão?</h2>
+            <div class="regions-grid" id="regions-grid"></div>
+            <div class="actions">
+              <button class="btn" id="btn-submit" disabled>
+                Consultar Oráculo
+              </button>
+            </div>
+            <div id="error-display"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="result-section" class="hidden">
+      <div class="panel">
+        <div id="loading" class="loading hidden">
+          <div class="runes"></div>
+          <p>O Oráculo está examinando a arcana...</p>
+        </div>
+        <div id="result-content" class="result"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Inferência via PyTorch · Modelo treinado em splash arts de Runeterra
+    </footer>
+  </div>
+
+  <script>
+    const REGIONS = [
+      { id: "bandle-city", name: "Bandle City", color: "#e94e9b", glow: "#ffb8d9" },
+      { id: "bilgewater",  name: "Bilgewater",  color: "#c66425", glow: "#3e8989" },
+      { id: "demacia",     name: "Demacia",     color: "#d9c98a", glow: "#2a6fc4" },
+      { id: "freljord",    name: "Freljord",    color: "#7fcfff", glow: "#cfeaff" },
+      { id: "ionia",       name: "Ionia",       color: "#7fbf86", glow: "#e2c2c5" },
+      { id: "ixtal",       name: "Ixtal",       color: "#2f9e44", glow: "#a3e635" },
+      { id: "mount-targon",name: "Mount Targon",color: "#a78bfa", glow: "#d4b8ff" },
+      { id: "noxus",       name: "Noxus",       color: "#c0392b", glow: "#5c1c14" },
+      { id: "piltover",    name: "Piltover",    color: "#c8a44d", glow: "#5e9bd5" },
+      { id: "shadow-isles",name: "Shadow Isles",color: "#22ee92", glow: "#0c4d31" },
+      { id: "shurima",     name: "Shurima",     color: "#d4a857", glow: "#b06d27" },
+      { id: "void",        name: "Void",        color: "#a855f7", glow: "#5b21b6" },
+      { id: "zaun",        name: "Zaun",        color: "#bbc846", glow: "#7c8c2e" }
+    ];
+
+    const REGION_BY_ID = Object.fromEntries(REGIONS.map(r => [r.id, r]));
+
+    const $ = (sel) => document.querySelector(sel);
+
+    const dropzone = $("#dropzone");
+    const fileInput = $("#file-input");
+    const previewImg = $("#preview-img");
+    const uploadSection = $("#upload-section");
+    const guessSection = $("#guess-section");
+    const resultSection = $("#result-section");
+    const regionsGrid = $("#regions-grid");
+    const btnSubmit = $("#btn-submit");
+    const btnChange = $("#btn-change");
+    const loadingEl = $("#loading");
+    const resultContent = $("#result-content");
+    const errorDisplay = $("#error-display");
+
+    let currentFile = null;
+    let userGuess = null;
+
+    function buildRegionsGrid() {
+      regionsGrid.innerHTML = REGIONS.map(r => `
+        <div class="region" data-id="${r.id}"
+             style="--region-color:${r.color}; --region-glow:${r.glow};">
+          <div class="swatch"></div>
+          <div class="name">${r.name}</div>
+        </div>
+      `).join("");
+
+      regionsGrid.querySelectorAll(".region").forEach(el => {
+        el.addEventListener("click", () => {
+          regionsGrid.querySelectorAll(".region.selected")
+            .forEach(s => s.classList.remove("selected"));
+          el.classList.add("selected");
+          userGuess = el.dataset.id;
+          btnSubmit.disabled = false;
+        });
+      });
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showError("Envie uma imagem (JPEG, PNG, WEBP ou BMP).");
+        return;
+      }
+      currentFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        previewImg.src = e.target.result;
+        uploadSection.classList.add("hidden");
+        guessSection.classList.remove("hidden");
+        resultSection.classList.add("hidden");
+        resultContent.innerHTML = "";
+        clearError();
+        userGuess = null;
+        btnSubmit.disabled = true;
+        regionsGrid.querySelectorAll(".region.selected")
+          .forEach(s => s.classList.remove("selected"));
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function reset() {
+      currentFile = null;
+      userGuess = null;
+      previewImg.src = "";
+      fileInput.value = "";
+      uploadSection.classList.remove("hidden");
+      guessSection.classList.add("hidden");
+      resultSection.classList.add("hidden");
+      resultContent.innerHTML = "";
+      btnSubmit.disabled = true;
+      clearError();
+      regionsGrid.querySelectorAll(".region.selected")
+        .forEach(s => s.classList.remove("selected"));
+    }
+
+    function showError(msg) {
+      errorDisplay.innerHTML = `<div class="error-box">${msg}</div>`;
+    }
+
+    function clearError() {
+      errorDisplay.innerHTML = "";
+    }
+
+    function prettyName(id) {
+      const r = REGION_BY_ID[id];
+      return r ? r.name : id;
+    }
+
+    function renderResult(userGuessId, prediction) {
+      const top = prediction.topPredictions || [];
+      const aiRegion = prediction.predictedClass;
+      const match = userGuessId === aiRegion;
+
+      const guessRegion = REGION_BY_ID[userGuessId];
+      const aiRegionInfo = REGION_BY_ID[aiRegion];
+
+      resultContent.innerHTML = `
+        <div class="verdict ${match ? "match" : "miss"}">
+          <div class="badge">${match ? "Convergência" : "Divergência"}</div>
+          <h3>${match ? "Sua intuição bate com a IA" : "A IA discorda do seu palpite"}</h3>
+          <p>${
+            match
+              ? "Vocês dois apontam para a mesma região. Mas isso significa que está certo?"
+              : "Pelo menos um dos dois leu a arte errado. Veja a confiança da IA abaixo."
+          }</p>
+        </div>
+
+        <div class="comparison">
+          <div class="side">
+            <div class="label">Seu palpite</div>
+            <div class="pick"
+                 style="border-color:${guessRegion ? guessRegion.color : "var(--gold-3)"}">
+              ${prettyName(userGuessId)}
+            </div>
+          </div>
+          <div class="vs">×</div>
+          <div class="side">
+            <div class="label">Veredito da IA</div>
+            <div class="pick"
+                 style="border-color:${aiRegionInfo ? aiRegionInfo.color : "var(--gold-3)"}">
+              ${prettyName(aiRegion)}
+              <div style="font-size:0.8rem; color:var(--text-2); margin-top:0.5rem; letter-spacing:0.1em;">
+                ${(prediction.confidence * 100).toFixed(1)}% de confiança
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="top-predictions">
+          <h4>Top ${top.length} regiões mais prováveis</h4>
+          ${top.map(p => {
+            const r = REGION_BY_ID[p.class];
+            const color = r ? r.color : "var(--gold-1)";
+            const glow = r ? r.glow : "var(--gold-2)";
+            const pct = (p.confidence * 100).toFixed(1);
+            return `
+              <div class="prediction-row"
+                   style="--region-color:${color}; --region-glow:${glow};">
+                <div class="region-name">${prettyName(p.class)}</div>
+                <div class="bar"><div class="fill" data-pct="${pct}"></div></div>
+                <div class="pct">${pct}%</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="actions" style="justify-content:center; margin-top:2rem;">
+          <button class="btn" id="btn-again">Testar outra splash art</button>
+        </div>
+      `;
+
+      requestAnimationFrame(() => {
+        resultContent.querySelectorAll(".bar .fill").forEach(el => {
+          el.style.width = el.dataset.pct + "%";
+        });
+      });
+
+      $("#btn-again").addEventListener("click", reset);
+    }
+
+    async function submitInference() {
+      if (!currentFile || !userGuess) return;
+
+      clearError();
+      btnSubmit.disabled = true;
+      resultSection.classList.remove("hidden");
+      resultContent.innerHTML = "";
+      loadingEl.classList.remove("hidden");
+
+      try {
+        const formData = new FormData();
+        formData.append("image", currentFile);
+
+        const res = await fetch("/infer", {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Falha na inferência.");
+        }
+
+        loadingEl.classList.add("hidden");
+        renderResult(userGuess, data);
+        resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      } catch (err) {
+        loadingEl.classList.add("hidden");
+        resultSection.classList.add("hidden");
+        showError(err.message);
+        btnSubmit.disabled = false;
+      }
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => handleFile(e.target.files[0]));
+
+    ["dragenter", "dragover"].forEach(evt =>
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      })
+    );
+    ["dragleave", "drop"].forEach(evt =>
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+      })
+    );
+    dropzone.addEventListener("drop", (e) => {
+      const file = e.dataTransfer.files[0];
+      handleFile(file);
+    });
+
+    btnSubmit.addEventListener("click", submitInference);
+    btnChange.addEventListener("click", reset);
+
+    buildRegionsGrid();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Runtime (criado pelo server.js, contém uploads temporários)
+.runtime/
+
+# Logs
+*.log
+
+# Modelos treinados (excedem 100 MB do limite do GitHub - copiar manualmente)
+models_saved/
+
+# Repositório próprio do treinamento (commitado separado)
+projetinhomassa/
+
+# Arquivos de OS / metadata
+__MACOSX/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos do tutorial original (não precisa versionar)
+cnn-api-aulas.zip
