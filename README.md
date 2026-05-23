@@ -213,3 +213,10 @@ Antes de executar `npm start`, confirme:
 ```bash
 npm start
 ```
+
+---
+
+## Autores
+
+- Felipe Ferreira Ribeiro
+- Eric Braga Reinhardt
